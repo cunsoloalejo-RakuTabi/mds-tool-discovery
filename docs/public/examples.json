@@ -1,0 +1,132 @@
+{
+ "comment": "Functional examples of the four tools over plain HTTP and MCP (Streamable HTTP). Executed against the real Router app by tests/test_router_public_pilot_package.py. <REQUEST_ID>, <FEEDBACK_TOKEN>, <TOOL_A>, <TOOL_B> and <SESSION_ID> come from the earlier steps.",
+ "steps": [
+  {
+   "id": "find",
+   "method": "POST",
+   "path": "/v1/find_tools",
+   "body": {
+    "need": "extract business listings from Google Maps",
+    "limit": 5
+   },
+   "expect": [
+    "request_id",
+    "feedback_token",
+    "candidates",
+    "outcome_code",
+    "coverage"
+   ]
+  },
+  {
+   "id": "compare",
+   "method": "POST",
+   "path": "/v1/compare_tools",
+   "body": {
+    "request_id": "<REQUEST_ID>",
+    "feedback_token": "<FEEDBACK_TOKEN>",
+    "tool_ids": [
+     "<TOOL_A>",
+     "<TOOL_B>"
+    ]
+   },
+   "expect": [
+    "rows"
+   ]
+  },
+  {
+   "id": "report",
+   "method": "POST",
+   "path": "/v1/report_outcome",
+   "body": {
+    "request_id": "<REQUEST_ID>",
+    "feedback_token": "<FEEDBACK_TOKEN>",
+    "selected_tool_id": "<TOOL_A>",
+    "rejected": [
+     {
+      "tool_id": "<TOOL_B>",
+      "reason_code": "PRICE_TOO_HIGH"
+     }
+    ],
+    "outcome": "SUCCESS"
+   },
+   "expect": [
+    "accepted"
+   ]
+  },
+  {
+   "id": "declare",
+   "method": "POST",
+   "path": "/v1/declare_need",
+   "body": {
+    "need": {
+     "status": "UNMET",
+     "action": "redact",
+     "object": "contract",
+     "input_formats": [
+      "PDF"
+     ],
+     "output_formats": [
+      "PDF"
+     ],
+     "language": "es",
+     "max_price_bucket": "<=0.1",
+     "pricing_unit": "DOCUMENT",
+     "monthly_volume_bucket": "<1k",
+     "frequency": "DAILY"
+    }
+   },
+   "expect": [
+    "accepted",
+    "declaration_id"
+   ]
+  },
+  {
+   "id": "mcp_initialize",
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "mcp-protocol-version": "2025-06-18"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+     "protocolVersion": "2025-06-18",
+     "capabilities": {},
+     "clientInfo": {
+      "name": "example",
+      "version": "1"
+     }
+    }
+   },
+   "expect": [
+    "result"
+   ]
+  },
+  {
+   "id": "mcp_find",
+   "method": "POST",
+   "path": "/mcp",
+   "headers": {
+    "mcp-protocol-version": "2025-06-18",
+    "mcp-session-id": "<SESSION_ID>"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+     "name": "find_tools",
+     "arguments": {
+      "need": "extract business listings from Google Maps",
+      "limit": 3
+     }
+    }
+   },
+   "expect": [
+    "result"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+ "name": "io.github.cunsoloalejo-RakuTabi/mds-tool-discovery",
+ "description": "Free tool discovery for AI agents; also records needs no listed tool satisfies yet",
+ "version": "0.1.0-local.pilot.1",
+ "remotes": [
+  {
+   "type": "streamable-http",
+   "url": "https://mds-router-pilot-hsojh7cfaq-uc.a.run.app/mcp"
+  }
+ ],
+ "title": "MDS Tool Discovery",
+ "websiteUrl": "https://github.com/cunsoloalejo-RakuTabi/mds-tool-discovery"
+}
